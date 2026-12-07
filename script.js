@@ -1,4 +1,9 @@
 (() => {
+  // Progressive enhancement: the portfolio remains usable if WebGL or the CDN is unavailable.
+  import('./lab-scene.js').catch((error) => {
+    console.info('3D laboratory scene unavailable; keeping the lightweight visual fallback.', error);
+  });
+
   const scientist = document.querySelector('#scientist');
   const scientistWrap = document.querySelector('#scientist-wrap');
   const scene = document.querySelector('#parallax-scene');
