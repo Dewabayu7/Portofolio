@@ -1,0 +1,33 @@
+
+const scientist = document.querySelector("#scientist");
+const originalImage = "images/original.png";
+const labImage = "images/lab-coat.png";
+
+// Efek perubahan pakaian saat kursor diarahkan
+scientist.addEventListener("mouseenter", () => {
+  scientist.src = labImage;
+  scientist.classList.add("active");
+});
+
+// Kembali ke foto asli saat kursor menjauh
+scientist.addEventListener("mouseleave", () => {
+  scientist.src = originalImage;
+  scientist.classList.remove("active");
+});
+
+// Efek gerakan mengikuti kursor
+document.addEventListener("mousemove", (event) => {
+  const x = (event.clientX / window.innerWidth - 0.5) * 10;
+  const y = (event.clientY / window.innerHeight - 0.5) * 10;
+
+  scientist.style.transform = `
+    perspective(1000px)
+    rotateY(${x}deg)
+    rotateX(${-y}deg)
+  `;
+});
+
+// Animasi muncul ketika halaman dibuka
+window.addEventListener("load", () => {
+  scientist.classList.add("show");
+});
